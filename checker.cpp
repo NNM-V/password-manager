@@ -67,10 +67,10 @@ void Checker::check_entropy(const double entropy) {
 void Checker::check_strength() {
     const int password_len = password_.length(); /* length of password */
     Char_Setter setter(password_);
-    bool lower = setter.lower_usage(); /* bool of lower character */
-    bool upper = setter.upper_usage(); /* bool of upper character */
-    bool digits = setter.digits_usage(); /* bool of digits */
-    bool symbols = setter.symbols_usage(); /* bool of symbols */
+    bool lower = setter.get_lower_usage(); /* bool of lower character */
+    bool upper = setter.get_upper_usage(); /* bool of upper character */
+    bool digits = setter.get_digits_usage(); /* bool of digits */
+    bool symbols = setter.get_symbols_usage(); /* bool of symbols */
 
     cout << "\n" << endl;
     if(password_len < 15 || lower == false || upper == false || digits == false || symbols == false){
