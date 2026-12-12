@@ -13,7 +13,7 @@ class Entropy_Calc {
         bool symbols_;
     public:
         Entropy_Calc() = default;
-        Entropy_Calc(const std::string&password): password_(password), length_(password_.length()), lower_(false), upper_(false), digits_(false), symbols_(false) {};
+        Entropy_Calc(const std::string& password): password_(password), length_(password_.length()), lower_(false), upper_(false), digits_(false), symbols_(false) {};
         double calculate_entropy();
 };
 

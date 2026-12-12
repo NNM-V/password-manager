@@ -63,7 +63,7 @@ int main() {
 
             // Output password
             cout << "\n" << "==== Password generated!! ====" << endl;
-            for(const auto &password : passwords) {
+            for(const auto& password : passwords) {
                 cout << password << endl;
                 cout << '\n';
             }
@@ -77,7 +77,7 @@ int main() {
             checker.check_entropy(entropy);
 
             // Check the strength of the password and output string if there is any warning or caution
-            for(const auto &password : passwords) {
+            for(const auto& password : passwords) {
                 Checker checker(password);
                 // Check the strength of the password and output string if there is any warning or caution
                 checker.check_strength();
