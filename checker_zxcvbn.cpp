@@ -120,7 +120,6 @@ void Checker_Zxcvbn::check_zxcbn_dict(){
         cout << "   Length: " << p->Length << "/" << length << " Entropy: " << p->Entrpy << "/" << entropy_ << endl;
         p = p->Next;
     }
-    ZxcvbnFreeInfo(info_);
 }
 
 /******************************************************************************
