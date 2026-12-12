@@ -13,6 +13,7 @@
 #include "checker.h"
 #include "submodules/zxcvbn-c/zxcvbn.h"
 #include <iostream>
+#include <iomanip>
 
 using namespace std;
 
@@ -117,7 +118,8 @@ void Checker_Zxcvbn::check_zxcbn_dict(){
                 break;
         }
         // Output length of fragile password and entropy
-        cout << "   Length: " << p->Length << "/" << length << " Entropy: " << p->Entrpy << "/" << entropy_ << endl;
+        cout << fixed;
+        cout << "   Length: " << p->Length << "/" << length << " Entropy: " << setprecision(1) << p->Entrpy << "/" << entropy_ << endl;
         p = p->Next;
     }
 }

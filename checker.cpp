@@ -12,6 +12,7 @@
 #include "checker.h"
 #include "character_setter.h"
 #include <iostream>
+#include <iomanip>
 
 using namespace std;
 
@@ -31,18 +32,22 @@ void Checker::check_entropy(const double entropy) {
     cout << '\n';
     if(entropy >= 100){
         cout << "Strength: Very strong" << endl;
-        cout << "Entropy: " << entropy << " bit" << " (100 and up:Very strong 99-75:Strong 74-72:Weak 71-0:Very Weak)" <<endl;
+        cout << fixed;
+        cout << "Entropy: " << setprecision(1) << entropy << " bit" << " (100 and up:Very strong 99-75:Strong 74-72:Weak 71-0:Very Weak)" <<endl;
     }else if(entropy >= 75){
         cout << "Strength: Strong" << endl;
-        cout << "Entropy: " << entropy << " bit" << " (100 and up:Very strong 99-75:Strong 74-72:Weak 71-0:Very Weak)" <<endl;
+        cout << fixed;
+        cout << "Entropy: " << setprecision(1) << entropy <<" bit" << " (100 and up:Very strong 99-75:Strong 74-72:Weak 71-0:Very Weak)" <<endl;
     }else if(entropy >= 72){
         cout << "Strength: Weak" << endl;
-        cout << "Entropy: " << entropy << " bit" << " (100 and up:Very strong 99-75:Strong 74-72:Weak 71-0:Very Weak)" <<endl;
+        cout << fixed;
+        cout << "Entropy: " << setprecision(1) << entropy <<" bit" << " (100 and up:Very strong 99-75:Strong 74-72:Weak 71-0:Very Weak)" <<endl;
         cout << '\n';
         cout << "The password is weak. Entropy is recommended to be higher than 75 bit." << endl;
     }else{
         cout << "Strength:Very Weak" << endl;
-        cout << "Entropy: " << entropy << " bit" << " (100 and up:Very strong 99-75:Strong 74-72:Weak 71-0:Very Weak)" <<endl;
+        cout << fixed;
+        cout << "Entropy: " << setprecision(1) << entropy << " bit" << " (100 and up:Very strong 99-75:Strong 74-72:Weak 71-0:Very Weak)" <<endl;
         cout << '\n';
         cout << "The password is too weak and predictable. Please change the password." << endl;
         cout << "Entropy is recommended to be higher than 75 bit." << endl;
