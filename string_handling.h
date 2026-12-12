@@ -1,3 +1,14 @@
+/**
+ * @file    string_handling.h
+ * @brief   Handles user input
+ *
+ * @author  Nanami Hardin
+ * @date    2026-12-12
+ * @version 1.0.0
+ *
+ * @copyright Copyright (c) 2026 Nanami Hardin
+ */
+
 #ifndef PASSWORDCHECKER_STRINGHANDLING_H_
 #define PASSWORDCHECKER_STRINGHANDLING_H_
 

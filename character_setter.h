@@ -1,15 +1,26 @@
 #ifndef PASSWORDCHECKER_CHARSETTER_H_
 #define PASSWORDCHECKER_CHARSETTER_H_
+/**
+ * @file    charcter_setter.h
+ * @brief   Check usage of characters in string passed to the class and set number of pattern of the character
+ *
+ * @author  Nanami Hardin
+ * @date    2026-12-12
+ * @version 1.0.0
+ *
+ * @copyright Copyright (c) 2026 Nanami Hardin
+ */
 
 #include <string>
 
 class Char_Setter {
     private:
-        std::string password_;
-        bool lower_;
-        bool upper_;
-        bool digits_;
-        bool symbols_;
+        std::string password_; /* password string */
+        int length_; /* length of password */
+        bool lower_; /* bool of lower character */
+        bool upper_; /* bool of upper character */
+        bool digits_; /* bool of digits */
+        bool symbols_; /* bool of symbols */
     public:
         Char_Setter() = default;
         Char_Setter(const std::string& password): password_(password), lower_(false), upper_(false), digits_(false), symbols_(false) {

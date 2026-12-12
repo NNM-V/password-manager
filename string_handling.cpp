@@ -1,21 +1,39 @@
+/**
+ * @file    string_handling.cpp
+ * @brief   Handles user input
+ *
+ * @author  Nanami Hardin
+ * @date    2026-12-12
+ * @version 1.0.0
+ *
+ * @copyright Copyright (c) 2026 Nanami Hardin
+ */
 #include "string_handling.h"
-
 #include <iostream>
 #include <algorithm>
 
 using namespace std;
 
+/******************************************************************************
+ * @fn      input_to_int
+ * @brief   Convert inputted strings into int
+ * @param   None
+ * @return  User input and int
+ * @detail  Convert string to int after deleting non-digit char from input
+ ******************************************************************************/
 pair<std::string, int> StringHandling::input_to_int() {
+    string input;  /* user input string */
+
     // Get user input
-    string input;
     getline(cin, input);
 
     // Find non-digit string from input and erase
     auto is_digit = remove_if(input.begin(), input.end(), [](char c) {return !isdigit(c);});
     input.erase(is_digit, input.end());
-    
+
+    int num; /* number in input */
+
     // Convert string to int
-    int num;
     try{
         num = stoi(input);
     }catch(...){
@@ -27,22 +45,26 @@ pair<std::string, int> StringHandling::input_to_int() {
     return {input, num};
 }
 
+/******************************************************************************
+ * @fn      check_yes_no
+ * @brief   Get user input and return bool
+ * @param   None
+ * @return  Bool
+ ******************************************************************************/
 bool StringHandling::check_yes_no(const std::string& message) {
-    // Get user input and return character type usage
-    string input;
-    bool yes = false;
+    string input;   /* user input string */
+    bool yes = false; /* bool */
 
-    // Repeat while the user input is empty or while the input is not yes or no
+    // Repeat while the user input is empty or while the input is not "Y/y" (yes) or "N/n" (no)
     do{
         cout << message << endl;
+        // Get user input
         getline(cin, input);
 
         if(input == "Y" || input == "y") {
-            // Set character type usage to true
             yes = true;
             break;
         }else if(input == "N" || input == "n") {
-            // Set character type usage to false
             yes = false;
         }else{
             cout << "invalid input." << endl;
@@ -53,10 +75,15 @@ bool StringHandling::check_yes_no(const std::string& message) {
     return yes;
 }
 
+/******************************************************************************
+ * @fn      ask_menu_option
+ * @brief   Get user input for function menu option
+ * @param   None
+ * @return  menu option
+ ******************************************************************************/
 int StringHandling::ask_menu_option() {
-    // Get user input for single/multi password generation option
-    string menu;
-    int menu_num = 0;
+    string menu; /* user input string */
+    int menu_num = 0; /* user input int */
 
     // Repeat while the user input is empty or when value is not 1 or 2
      do{
@@ -75,10 +102,15 @@ int StringHandling::ask_menu_option() {
     return menu_num;
 }
 
+/******************************************************************************
+ * @fn      ask_generator_option
+ * @brief   Get user input for single/multi password generation option
+ * @param   None
+ * @return  generating option
+ ******************************************************************************/
 int StringHandling::ask_generator_option() {
-    // Get user input for single/multi password generation option
-    string generator_input;
-    int generator_num = 0;
+    string generator_input; /* user input string */
+    int generator_num = 0; /* user input int */
 
     // Repeat while the user input is empty or when value is not 1 or 2
      do{
@@ -108,13 +140,19 @@ int StringHandling::ask_generator_option() {
     return generator_num;
 }
 
+/******************************************************************************
+ * @fn      ask_length_option
+ * @brief   Get user input for the length of the password
+ * @param   None
+ * @return  length of password
+ * @detail  Criteria for the length of password is based on National Institude of
+ *          Standards and Technology
+ ******************************************************************************/
 int StringHandling::ask_length_option(){
-    // Get user input to decide the length of the password
-    string length_input;
-    int length = 0;
+    string length_input; /* generating option string */
+    int length = 0; /* user input int */
 
     // Repeat while the user input is empty or while the input is out of range
-    // Criteria for the length of password is based on National Institude of Standards and Technology
     do{
         cout << "Input the desired password length (between 8-65 characters):"<<endl;
         //Get user input and convert input to string
@@ -135,10 +173,15 @@ int StringHandling::ask_length_option(){
     return length;
 }
 
+/******************************************************************************
+ * @fn      ask_multipe_generator_option
+ * @brief   Get user input to set the amount of password to generate
+ * @param   None
+ * @return  number of password to generate
+ ******************************************************************************/
 int StringHandling::ask_multipe_generator_option(){
-    // Get user input to set the amount of password to generate
-    string passwords_input;
-    int passwords_num = 0;
+    string passwords_input; /* user input string */
+    int passwords_num = 0; /* user input int */
 
     // Repeat while the user input is empty or while the input is out of range
     do{
@@ -156,30 +199,37 @@ int StringHandling::ask_multipe_generator_option(){
     return passwords_num;
 }
 
+/******************************************************************************
+ * @fn      ask_character_usage
+ * @brief   Get user input to decide which type of characters to use in 
+ *          password generation
+ * @param   None
+ * @return  characters to use in password generation
+ ******************************************************************************/
 string StringHandling::ask_character_usage(){
-    // Get user input to decide which type of characters to use in password generation
-    string characters;
-    const string lower_case = "abcdefghijklmnopqrstuvwxyz";
-    const string upper_case = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-    const string digits = "0123456789";
-    const string symbols = "!@#$%^&*";
+    string characters; /* character string */
+
+    const string lower_case = "abcdefghijklmnopqrstuvwxyz"; /* lower case string */
+    const string upper_case = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"; /* upper case string */
+    const string digits = "0123456789"; /* digits string */
+    const string symbols = "!@#$%^&*"; /* symbols string */
 
     // Repeat while the "characters" string is empty
     while (true)
     {
-        // Ask if user wants to use lower case
+        // Ask if user wants to use the lower case
         if(check_yes_no("Use lower case? (Y/N):") == true) {
             characters += lower_case;
         }
-        // Ask if user wants to use upper case
+        // Ask if user wants to use the upper case
         if(check_yes_no("Use upper case? (Y/N):") == true) {
             characters += upper_case;
         }
-        // Ask if user wants to use digits
+        // Ask if user wants to use the digits
         if(check_yes_no("Use digits? (Y/N):") == true) {
             characters += digits;
         }
-        // Ask if user wants to use symbols
+        // Ask if user wants to use the symbols
         if(check_yes_no("Use symbols?(!@#$%^&*) (Y/N):") == true) {
             characters += symbols;
         }
@@ -197,14 +247,18 @@ string StringHandling::ask_character_usage(){
     return characters;
 }
 
+/******************************************************************************
+ * @fn      ask_user_password
+ * @brief   Get user input to check the password strength
+ * @param   None
+ * @return  user input
+ ******************************************************************************/
 string StringHandling::ask_user_password() {
-    // Get user input to set the amount of password to generate
-    string input;
+    string input; /* user input string */
 
     // Repeat while the user input is empty or while the input is out of range
     do{
         cout << "Input your password you desire to check:"<< endl;
-        //Get user input and convert input to string
         getline(cin, input);
     }while(input.empty());
 

@@ -1,11 +1,21 @@
 #ifndef PASSWORDCHECKER_CHECKER_H_
 #define PASSWORDCHECKER_CHECKER_H_
+/**
+ * @file    checker.h
+ * @brief   Output message based on string passed to class
+ *
+ * @author  Nanami Hardin
+ * @date    2026-12-12
+ * @version 1.0.0
+ *
+ * @copyright Copyright (c) 2026 Nanami Hardin
+ */
 
 #include <string>
 
 class Checker {
     private:
-        std::string password_;
+        std::string password_; /* password string */
     public:
         Checker() = default;
         Checker(std::string password): password_(password) {};

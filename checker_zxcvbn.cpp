@@ -1,23 +1,49 @@
+/**
+ * @file    checker_zxcvbn.cpp
+ * @brief   Check entropy or get dictionary match from zxcvbn modules
+ *
+ * @author  Nanami Hardin
+ * @date    2026-12-12
+ * @version 1.0.0
+ *
+ * @copyright Copyright (c) 2026 Nanami Hardin
+ */
+
 #include "checker_zxcvbn.h"
 #include "checker.h"
 #include "submodules/zxcvbn-c/zxcvbn.h"
-
 #include <iostream>
 
 using namespace std;
 
+/******************************************************************************
+ * @fn      check_zxcbn_entropy
+ * @brief   Calculate entropy using zxcvbn-c function
+ * @param   None
+ * @return  Caluculation result
+ * @detail  Calculate entropy and set info_
+ ******************************************************************************/
 double Checker_Zxcvbn::check_zxcbn_entropy(){
-    /* Output the details of how the entropy figure was calculated */
     entropy_ = ZxcvbnMatch(c_, nullptr, &info_);
 
     return entropy_;
 }
 
+/******************************************************************************
+ * @fn      check_zxcbn_dict
+ * @brief   Output phrase,lenght, and entropy of password found matched in 
+ *          dictionary
+ * @param   None
+ * @return  void
+ * @detail  zxcbn will find a match inside the password from its dictionary and 
+ *          return each phrase
+ ******************************************************************************/
 void Checker_Zxcvbn::check_zxcbn_dict(){
-    ZxcMatch_t *p = info_;
-    const int length = password_.length();
+    ZxcMatch_t *p; /* ZxcMatch_t pointer */
+    const int length = password_.length(); /* Password length */
 
-    // zxcbn will find a match inside the password from its dictionary and return each phrase
+    p = info_;
+    
     while(p) {
         int n;
         string s;
@@ -97,12 +123,21 @@ void Checker_Zxcvbn::check_zxcbn_dict(){
     ZxcvbnFreeInfo(info_);
 }
 
+/******************************************************************************
+ * @fn      check_zxcbn_crack
+ * @brief   Output cracktime score from log10 calculation
+ * @param   None
+ * @return  void
+ * @detail  Score is based on following criteria
+ *          10^3=0, 10^6=1, 10^8=2, 10^10=3, 10^4=4
+ ******************************************************************************/
 void Checker_Zxcvbn::check_zxcbn_crack(){
-    // Calculate log 10 and turn result into cracktime score
-    double log = entropy_ * 0.301029996;
-    int score = 0;
-    string message;
-    // 10^3=0, 10^6=1, 10^8=2, 10^10=3, 10^4=4
+    double log; /* log10 result */
+    int score = 0; /* score */
+    string message; /* output message */
+
+    log = entropy_ * 0.301029996;
+
     if(log < 3){
         score = 0;
         message = "Password is very easy to be cracked";
