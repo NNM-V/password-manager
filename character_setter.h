@@ -10,7 +10,7 @@
  *
  * @copyright Copyright (c) 2026 Nanami Hardin
  */
-
+#pragma once
 #include <string>
 
 class Char_Setter {

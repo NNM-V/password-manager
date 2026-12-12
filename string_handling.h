@@ -1,3 +1,5 @@
+#ifndef PASSWORDCHECKER_STRINGHANDLING_H_
+#define PASSWORDCHECKER_STRINGHANDLING_H_
 /**
  * @file    string_handling.h
  * @brief   Handles user input
@@ -8,10 +10,7 @@
  *
  * @copyright Copyright (c) 2026 Nanami Hardin
  */
-
-#ifndef PASSWORDCHECKER_STRINGHANDLING_H_
-#define PASSWORDCHECKER_STRINGHANDLING_H_
-
+#pragma once
 #include <string>
 
 class StringHandling {

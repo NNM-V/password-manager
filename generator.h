@@ -1,3 +1,5 @@
+#ifndef PASSWORDCHECKER_GENERATOR_H_
+#define PASSWORDCHECKER_GENERATOR_H_
 /**
  * @file    generator.h
  * @brief   Generates password
@@ -8,10 +10,7 @@
  *
  * @copyright Copyright (c) 2026 Nanami Hardin
  */
-
-#ifndef PASSWORDCHECKER_GENERATOR_H_
-#define PASSWORDCHECKER_GENERATOR_H_
-
+#pragma once
 #include <string>
 #include <vector>
 
