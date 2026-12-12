@@ -50,25 +50,29 @@ int main() {
         // Generate check the strength of password based on generating option
         if(generator_num == 1) {
             // Generate single password
-            const string password = generator.generate_single_password(characters, length);
+            string password = generator.generate_single_password(characters, length);
 
             // Output generated password
-            cout << "==== Password generated!! ====" << endl;
-            cout << '\n';
-            cout << password << endl;
-            cout << '\n';
-            cout << "===============================" << endl;
-            cout << '\n';
+            if(!password.empty()) {
+                cout << "==== Password generated!! ====" << endl;
+                cout << '\n';
+                cout << password << endl;
+                cout << '\n';
+                cout << "===============================" << endl;
+                cout << '\n';
 
-            // Calculate entropy
-            double entropy = 0; /* entropy */
-            Entropy_Calc entropy_calc(password);
-            entropy = entropy_calc.calculate_entropy();
+                // Calculate entropy
+                double entropy = 0; /* entropy */
+                Entropy_Calc entropy_calc(password);
+                entropy = entropy_calc.calculate_entropy();
             
-            // Check the entropy and strength of the password and output string
-            Checker checker(password);
-            checker.check_entropy(entropy);
-            checker.check_strength();
+                // Check the entropy and strength of the password and output string
+                Checker checker(password);
+                checker.check_entropy(entropy);
+                checker.check_strength();
+            }else {
+                cout << "Failed to generate password" << endl;
+            }
         }else if(generator_num == 2) {
             // Get amount of password to generate from user input
             int passwords_num = string_handling.ask_multipe_generator_option();
@@ -77,27 +81,31 @@ int main() {
             vector<string> passwords = generator.generate_multi_password(characters, length, passwords_num);
 
             // Output password
-            cout << "\n" << "==== Password generated!! ====" << endl;
-            for(const auto& password : passwords) {
-                cout << password << endl;
+            if(!passwords.empty()) {
+                cout << "\n" << "==== Password generated!! ====" << endl;
+                for(const auto& password : passwords) {
+                    cout << password << endl;
+                    cout << '\n';
+                }
+                cout << "===============================" << endl;
                 cout << '\n';
-            }
-            cout << "===============================" << endl;
-            cout << '\n';
 
-            // Calculate entropy
-            double entropy = 0; /* entropy */
-            Entropy_Calc entropy_calc(passwords[0]);
-            entropy = entropy_calc.calculate_entropy();
+                // Calculate entropy
+                double entropy = 0; /* entropy */
+                Entropy_Calc entropy_calc(passwords[0]);
+                entropy = entropy_calc.calculate_entropy();
 
-            // Check the entropy of the password and output string
-            Checker checker(passwords[0]);
-            checker.check_entropy(entropy);
+                // Check the entropy of the password and output string
+                Checker checker(passwords[0]);
+                checker.check_entropy(entropy);
 
-            // Check the strength of the password and output string
-            for(const auto& password : passwords) {
-                Checker checker(password);
-                checker.check_strength();
+                // Check the strength of the password and output string
+                for(const auto& password : passwords) {
+                    Checker checker(password);
+                    checker.check_strength();
+                }
+            }else {
+                cout << "Failed to generate password" << endl;
             }
         }
     }else if(menu_num == 2) {
