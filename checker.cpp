@@ -1,88 +1,15 @@
 #include "checker.h"
 #include "string_handling.h"
+#include "character_setter.h"
 
 #include <iostream>
-#include <cmath>
 
 using namespace std;
-
-bool Checker::lower_usage(){
-    for(char c : password_) {
-        // Check if the char is lower case
-        if(islower(c)) {
-            lower_ = true;
-        }
-    }
-
-    return false;
-}
-
-bool Checker::upper_usage(){
-    for(char c : password_) {
-        // Check if the char is upper case
-        if(isupper(c)) {
-            upper_ = true;
-        }
-    }
-
-    return false;
-}
-
-bool Checker::digits_usage(){
-    for(char c : password_) {
-        // Check if the char is upper case
-        if(isdigit(c)) {
-            digits_ = true;
-        }
-    }
-
-    return false;
-}
-
-bool Checker::symbols_usage(){
-    for(char c : password_) {
-        // Check if the char is upper case
-        if(c == '!' || c == '@' || c == '$' || c == '%' || c == '^' || c == '&' || c == '*') {
-            symbols_ = true;
-        }
-    }
-
-    return false;
-}
-
-int Checker::character_pattern(){
-    // Check if each character type is used in the password
-    int pattern = 0;
-    // Check if the lower case is not used
-    if(lower_ == true) {
-        pattern += 26;
-    }
-    // Check if the upper case is not used
-    if(upper_ == true) {
-         pattern += 26;
-    }
-    // Check if the digits are not used
-    if(digits_ == true) {
-         pattern += 10;
-    }
-    // Check if the symbols are not used
-    if(symbols_ == true) {
-        pattern += 8;
-    }
-
-    return pattern;
-}
-
-double Checker::calculate_entropy(const int length){
-    int pattern = character_pattern(); 
-    double entropy = log2(pattern) * length;
-    
-    return entropy;
-}
 
 void Checker::check_entropy(const double entropy) {
     cout << "====== Password Strength ======" << endl;
     cout << '\n';
+    // Check entropy and output message depending on password strength
     if(entropy >= 100){
         cout << "Strength: Very strong" << endl;
         cout << "Entropy: " << entropy << " bit" << " (100 and up:Very strong 99-75:Strong 74-72:Weak 71-0:Very Weak)" <<endl;
@@ -105,24 +32,29 @@ void Checker::check_entropy(const double entropy) {
 
 void Checker::check_strength() {
     int password_len = password_.length();
+    Char_Setter setter(password_);
+    bool lower = setter.lower_usage();
+    bool upper = setter.upper_usage();
+    bool digits = setter.digits_usage();
+    bool symbols = setter.symbols_usage();
 
     cout << "\n" << endl;
-    if(password_len < 15 || lower_ == false || upper_ == false || digits_ == false || symbols_ == false){
+    if(password_len < 15 || lower == false || upper == false || digits == false || symbols == false){
         cout << "Password " << "\"" << password_ << "\"" << " might be easily predicted by following reason:" << endl;
         // Check if the lower case is not used
-        if(lower_ == false) {
+        if(lower == false) {
             cout << "・No lower case" <<endl;
         }
         // Check if the upper case is not used
-        if(upper_ == false) {
+        if(upper == false) {
             cout << "・No upper case" <<endl;
         }
         // Check if the digits are not used
-        if(digits_ == false) {
+        if(digits == false) {
             cout << "・No digits" <<endl;
         }
         // Check if the symbols are not used
-        if(symbols_ == false) {
+        if(symbols == false) {
             cout << "・No symbols" <<endl;
         }
         if (password_len < 15) {

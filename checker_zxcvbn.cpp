@@ -14,20 +14,19 @@ double Checker_Zxcvbn::check_zxcbn_entropy(){
 }
 
 void Checker_Zxcvbn::check_zxcbn_dict(){
-    Checker checker(password_);
-    checker.check_strength();
-    
     ZxcMatch_t *p = info_;
-
     const int length = password_.length();
 
+    // zxcbn will find a match inside the password from its dictionary and return each phrase
     while(p) {
         int n;
         string s;
+
+        // Make char found into one string
         for(n = 0; n < p->Length; ++n, ++c_) {
             s += *c_;
         }
-
+        // Output message depending on match found
         switch((int)p->Type) {
             case BRUTE_MATCH:                     
                 cout << "・" << "\"" << s << "\"" << " in password has a threath of bruteforce" << endl;
@@ -91,19 +90,19 @@ void Checker_Zxcvbn::check_zxcbn_dict(){
             default: 
                 break;
         }
-
-        cout << "  Length: " << p->Length << "/" << length << " Entropy: " << p->Entrpy << " ";
-        cout << "\n" << endl;
+        // Output length of fragile password and entropy
+        cout << "   Length: " << p->Length << "/" << length << " Entropy: " << p->Entrpy << "/" << entropy_ << endl;
         p = p->Next;
     }
     ZxcvbnFreeInfo(info_);
 }
 
 void Checker_Zxcvbn::check_zxcbn_crack(){
+    // Calculate log 10 and turn result into cracktime score
     double log = entropy_ * 0.301029996;
     int score = 0;
     string message;
-
+    // 10^3=0, 10^6=1, 10^8=2, 10^10=3, 10^4=4
     if(log < 3){
         score = 0;
         message = "Password is very easy to be cracked";
@@ -120,7 +119,8 @@ void Checker_Zxcvbn::check_zxcbn_crack(){
         score = 4;
         message = "Password is strong against crack";
     }
-    
+    // Output score
+    cout << "\n" << endl;
     cout << "crack score: " << score << " (Scored in scale of 0-4)" <<endl;
     cout << "crack time: " << message << endl;
 }

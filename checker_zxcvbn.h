@@ -16,6 +16,9 @@ class Checker_Zxcvbn {
         Checker_Zxcvbn(std::string password): password_(password), entropy_(0.0), c_(password_.c_str()) {
             entropy_ = check_zxcbn_entropy();
         };
+        double get_entropy() const{
+            return entropy_;
+        }
         double check_zxcbn_entropy();
         void check_zxcbn_dict();
         void check_zxcbn_crack();
