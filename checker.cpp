@@ -1,5 +1,4 @@
 #include "checker.h"
-#include "string_handling.h"
 #include "character_setter.h"
 
 #include <iostream>

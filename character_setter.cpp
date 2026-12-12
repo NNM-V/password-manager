@@ -1,4 +1,5 @@
 #include "character_setter.h"
+
 #include <iostream>
 
 bool Char_Setter::lower_usage(){
