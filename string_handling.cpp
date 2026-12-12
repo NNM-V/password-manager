@@ -8,6 +8,7 @@
  *
  * @copyright Copyright (c) 2026 Nanami Hardin
  */
+
 #include "string_handling.h"
 #include <iostream>
 #include <algorithm>
@@ -66,6 +67,7 @@ bool StringHandling::check_yes_no(const std::string& message) {
             break;
         }else if(input == "N" || input == "n") {
             yes = false;
+            break;
         }else{
             cout << "invalid input." << endl;
             cout << '\n';
