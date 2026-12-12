@@ -1,7 +1,7 @@
 #ifndef PASSWORDCHECKER_STRINGHANDLING_H_
 #define PASSWORDCHECKER_STRINGHANDLING_H_
 /**
- * @file    string_handling.h
+ * @file    string_handler.h
  * @brief   Handles user input
  *
  * @author  Nanami Hardin
@@ -13,9 +13,9 @@
 #pragma once
 #include <string>
 
-class StringHandling {
+class StringHandler {
     public:
-        StringHandling() {};
+        StringHandler() {};
         std::pair<std::string, int> input_to_int();
         bool check_yes_no(const std::string& message);
         int ask_menu_option();

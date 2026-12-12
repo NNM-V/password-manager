@@ -9,7 +9,7 @@
  * @copyright Copyright (c) 2026 Nanami Hardin
  */
 
-#include "string_handling.h"
+#include "string_handler.h"
 #include "generator.h"
 #include "entropy_calculator.h"
 #include "checker.h"
@@ -25,11 +25,11 @@ int main() {
     cout << "**************************************" << endl;
     cout << '\n';
 
-    StringHandling string_handling;
+    StringHandler string_handler;
     Generator generator;
 
     // Get function menu to use from user input
-    int menu_num = string_handling.ask_menu_option();
+    int menu_num = string_handler.ask_menu_option();
 
     // Output string based on selected menu option
     if(menu_num == 1) {
@@ -43,9 +43,9 @@ int main() {
         string characters; /* user input for character usage string */
 
         // Get user input
-        generator_num = string_handling.ask_generator_option(); 
-        length = string_handling.ask_length_option();
-        characters = string_handling.ask_character_usage();
+        generator_num = string_handler.ask_generator_option(); 
+        length = string_handler.ask_length_option();
+        characters = string_handler.ask_character_usage();
 
         // Generate check the strength of password based on generating option
         if(generator_num == 1) {
@@ -75,7 +75,7 @@ int main() {
             }
         }else if(generator_num == 2) {
             // Get amount of password to generate from user input
-            int passwords_num = string_handling.ask_multipe_generator_option();
+            int passwords_num = string_handler.ask_multipe_generator_option();
 
             // Generate multiple password
             vector<string> passwords = generator.generate_multi_password(characters, length, passwords_num);
@@ -116,7 +116,7 @@ int main() {
 
         string password; /* password input string */
         // Get user input
-        password = string_handling.ask_user_password();  
+        password = string_handler.ask_user_password();  
 
         // Get entropy from zxcvbn 
         double entropy = 0; /* entropy */

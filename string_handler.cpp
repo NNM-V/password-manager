@@ -1,5 +1,5 @@
 /**
- * @file    string_handling.cpp
+ * @file    string_handler.cpp
  * @brief   Handles user input
  *
  * @author  Nanami Hardin
@@ -9,7 +9,7 @@
  * @copyright Copyright (c) 2026 Nanami Hardin
  */
 
-#include "string_handling.h"
+#include "string_handler.h"
 #include <iostream>
 #include <algorithm>
 
