@@ -9,7 +9,7 @@
  * @copyright Copyright (c) 2026 Nanami Hardin
  */
 
- #include "generator.h"
+#include "generator.h"
 
 using namespace std;
 
@@ -24,8 +24,9 @@ using namespace std;
 string Generator::generate_single_password(const string& characters, const int length) {
     string password; /* password string */
 
-    // Add random string to "password" string to create configured length of password configured
+    // Add random string to "password" string to create configured length of password
     for (size_t i = 0; i < length; ++i) {
+        // Generate password
         password += characters[arc4random_uniform(characters.size())];
     }
 
@@ -47,9 +48,8 @@ vector<string> Generator::generate_multi_password(const string& characters, cons
     vector<string> passwords; /* vector to push random_string */
     
     for(size_t i = 0; i < passwords_num; i++) {
-        for(size_t i = 0; i < length; ++i) {
-            random_string += characters[arc4random_uniform(characters.size())];
-        }
+        // Generate password
+        random_string += generate_single_password(characters, length);
         // Add generated password to vector
         passwords.push_back(random_string);
         // Clear string for next loop
