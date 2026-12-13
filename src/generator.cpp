@@ -9,7 +9,7 @@
  * @copyright Copyright (c) 2026 Nanami Hardin
  */
 
-#include "generator.h"
+#include "../include/generator.h"
 
 using namespace std;
 

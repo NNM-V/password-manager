@@ -9,8 +9,8 @@
  * @copyright Copyright (c) 2026 Nanami Hardin
  */
 
-#include "checker.h"
-#include "character_setter.h"
+#include "../include/checker.h"
+#include "../include/character_setter.h"
 #include <iostream>
 #include <iomanip>
 

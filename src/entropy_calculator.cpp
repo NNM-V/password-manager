@@ -9,8 +9,8 @@
  * @copyright Copyright (c) 2026 Nanami Hardin
  */
 
-#include "entropy_calculator.h"
-#include "character_setter.h"
+#include "../include/entropy_calculator.h"
+#include "../include/character_setter.h"
 #include <cmath>
 
 /******************************************************************************

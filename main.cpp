@@ -9,11 +9,11 @@
  * @copyright Copyright (c) 2026 Nanami Hardin
  */
 
-#include "string_handler.h"
-#include "generator.h"
-#include "entropy_calculator.h"
-#include "checker.h"
-#include "checker_zxcvbn.h"
+#include "include/string_handler.h"
+#include "include/generator.h"
+#include "include/entropy_calculator.h"
+#include "include/checker.h"
+#include "include/checker_zxcvbn.h"
 
 #include <iostream>
 

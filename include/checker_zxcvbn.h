@@ -11,7 +11,7 @@
  * @copyright Copyright (c) 2026 Nanami Hardin
  */
 #pragma once
-#include "submodules/zxcvbn-c/zxcvbn.h"
+#include "../submodules/zxcvbn-c/zxcvbn.h"
 #include <string>
 
 class Checker_Zxcvbn {

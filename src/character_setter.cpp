@@ -9,7 +9,7 @@
  * @copyright Copyright (c) 2026 Nanami Hardin
  */
 
-#include "character_setter.h"
+#include "../include/character_setter.h"
 #include <iostream>
 
 /******************************************************************************

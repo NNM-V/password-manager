@@ -9,7 +9,7 @@
  * @copyright Copyright (c) 2026 Nanami Hardin
  */
 
-#include "string_handler.h"
+#include "../include/string_handler.h"
 #include <iostream>
 #include <algorithm>
 

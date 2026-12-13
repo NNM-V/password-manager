@@ -9,9 +9,9 @@
  * @copyright Copyright (c) 2026 Nanami Hardin
  */
 
-#include "checker_zxcvbn.h"
-#include "checker.h"
-#include "submodules/zxcvbn-c/zxcvbn.h"
+#include "../include/checker_zxcvbn.h"
+#include "../include/checker.h"
+#include "../submodules/zxcvbn-c/zxcvbn.h"
 #include <iostream>
 #include <iomanip>
 
