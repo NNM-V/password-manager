@@ -19,10 +19,10 @@ Console application to generate safe password and check password strength. More 
 Application that moves in a console to manage your password.
 2 following functions are provided at this stage:
 
-1.Password generator
+1. Password generator
   Generates password with unpredictable and secured password using CSPRNG.
   Password will be checked its safety from entropy calculation and could be generated up to 10 password at a time.
-2.Password Checker
+2. Password Checker
   Check strength of the password user inputs by calculating entropy, finding vulnerability from dictionary, and scoring crack time weakness based on zxcvbn library.
 
 ## Environment
@@ -67,7 +67,7 @@ Application that moves in a console to manage your password.
 ```bash
     https://github.com/tsyrogit/zxcvbn-c
 ```
-  First, change zxcvbn.c to .cpp file. Next, build dict-src.h, zxcvbn.dict using make file.
+  First, change zxcvbn.c to .cpp file. Next, build ```bash dict-src.h```, zxcvbn.dict using make file.
   Then, build zxcvbn.
 
 4.Build the program on your terminal with command below:
