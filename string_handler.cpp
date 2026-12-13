@@ -22,7 +22,7 @@ using namespace std;
  * @return  User input and int
  * @detail  Convert string to int after deleting non-digit char from input
  ******************************************************************************/
-pair<std::string, int> StringHandling::input_to_int() {
+pair<std::string, int> StringHandler::input_to_int() {
     string input;  /* user input string */
 
     // Get user input
@@ -52,7 +52,7 @@ pair<std::string, int> StringHandling::input_to_int() {
  * @param   None
  * @return  Bool
  ******************************************************************************/
-bool StringHandling::check_yes_no(const std::string& message) {
+bool StringHandler::check_yes_no(const std::string& message) {
     string input;   /* user input string */
     bool yes = false; /* bool */
 
@@ -83,7 +83,7 @@ bool StringHandling::check_yes_no(const std::string& message) {
  * @param   None
  * @return  menu option
  ******************************************************************************/
-int StringHandling::ask_menu_option() {
+int StringHandler::ask_menu_option() {
     string menu; /* user input string */
     int menu_num = 0; /* user input int */
 
@@ -110,7 +110,7 @@ int StringHandling::ask_menu_option() {
  * @param   None
  * @return  generating option
  ******************************************************************************/
-int StringHandling::ask_generator_option() {
+int StringHandler::ask_generator_option() {
     string generator_input; /* user input string */
     int generator_num = 0; /* user input int */
 
@@ -150,7 +150,7 @@ int StringHandling::ask_generator_option() {
  * @detail  Criteria for the length of password is based on National Institude of
  *          Standards and Technology
  ******************************************************************************/
-int StringHandling::ask_length_option(){
+int StringHandler::ask_length_option(){
     string length_input; /* generating option string */
     int length = 0; /* user input int */
 
@@ -181,7 +181,7 @@ int StringHandling::ask_length_option(){
  * @param   None
  * @return  number of password to generate
  ******************************************************************************/
-int StringHandling::ask_multipe_generator_option(){
+int StringHandler::ask_multipe_generator_option(){
     string passwords_input; /* user input string */
     int passwords_num = 0; /* user input int */
 
@@ -208,7 +208,7 @@ int StringHandling::ask_multipe_generator_option(){
  * @param   None
  * @return  characters to use in password generation
  ******************************************************************************/
-string StringHandling::ask_character_usage(){
+string StringHandler::ask_character_usage(){
     string characters; /* character string */
 
     const string lower_case = "abcdefghijklmnopqrstuvwxyz"; /* lower case string */
@@ -255,7 +255,7 @@ string StringHandling::ask_character_usage(){
  * @param   None
  * @return  user input
  ******************************************************************************/
-string StringHandling::ask_user_password() {
+string StringHandler::ask_user_password() {
     string input; /* user input string */
 
     // Repeat while the user input is empty or while the input is out of range
