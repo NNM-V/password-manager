@@ -1,5 +1,5 @@
-#ifndef PASSWORDCHECKER_STRINGHANDLING_H_
-#define PASSWORDCHECKER_STRINGHANDLING_H_
+#ifndef INCLUDE_STRINGHANDLING_H_
+#define INCLUDE_STRINGHANDLING_H_
 /**
  * @file    string_handler.h
  * @brief   Handles user input
@@ -26,4 +26,4 @@ class StringHandler {
         std::string ask_user_password();
 };
 
-#endif //PASSWORDCHECKER_STRINGHANDLING_H_
+#endif //INCLUDE_STRINGHANDLING_H_

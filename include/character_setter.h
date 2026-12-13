@@ -1,5 +1,5 @@
-#ifndef PASSWORDCHECKER_CHARSETTER_H_
-#define PASSWORDCHECKER_CHARSETTER_H_
+#ifndef INCLUDE_CHARCTERSETTER_H_
+#define INCLUDE_CHARCTERSETTER_H_
 /**
  * @file    charcter_setter.h
  * @brief   Check usage of characters in string passed to the class and set number of pattern of the character
@@ -47,4 +47,4 @@ class Char_Setter {
         int character_pattern();
 };
 
-#endif //PASSWORDCHECKER_CHARSETTER_H_
+#endif //INCLUDE_CHARCTERSETTER_H_

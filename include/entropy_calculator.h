@@ -1,5 +1,5 @@
-#ifndef PASSWORDCHECKER_ENTROPYCALC_H_
-#define PASSWORDCHECKER_ENTROPYCALC_H_
+#ifndef INCLUDE_ENTROPYCALCULATOR_H_
+#define INCLUDE_ENTROPYCALCULATOR_H_
 /**
  * @file    entropy_calculator.h
  * @brief   Calculate entropy
@@ -23,4 +23,4 @@ class Entropy_Calc {
         double calculate_entropy();
 };
 
-#endif //PASSWORDCHECKER_ENTROPYCALC_H_
+#endif //INCLUDE_ENTROPYCALCULATOR_H_

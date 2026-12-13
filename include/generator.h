@@ -1,5 +1,5 @@
-#ifndef PASSWORDCHECKER_GENERATOR_H_
-#define PASSWORDCHECKER_GENERATOR_H_
+#ifndef INCLUDE_GENERATOR_H_
+#define INCLUDE_GENERATOR_H_
 /**
  * @file    generator.h
  * @brief   Generates password
@@ -21,4 +21,4 @@ class Generator {
         std::vector<std::string> generate_multi_password(const std::string& characters, const int length, const int passwords_num);
 };
 
-#endif //PASSWORDCHECKER_GENERATOR_H_q
+#endif //INCLUDE_GENERATOR_H_

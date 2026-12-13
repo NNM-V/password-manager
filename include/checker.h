@@ -1,5 +1,5 @@
-#ifndef PASSWORDCHECKER_CHECKER_H_
-#define PASSWORDCHECKER_CHECKER_H_
+#ifndef INCLUDE_CHECKER_H_
+#define INCLUDE_CHECKER_H_
 /**
  * @file    checker.h
  * @brief   Output message based on string passed to class
@@ -23,4 +23,4 @@ class Checker {
         void check_strength();
 };
 
-#endif //PASSWORDCHECKER_CHECKER_H_
+#endif //INCLUDE_CHECKER_H_

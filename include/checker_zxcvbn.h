@@ -1,5 +1,5 @@
-#ifndef PASSWORDCHECKER_CHECKERZXCVBN_H_
-#define PASSWORDCHECKER_CHECKERZXCVBN_H_
+#ifndef INCLUDE_CHECKERZXCVBN_H_
+#define INCLUDE_CHECKERZXCVBN_H_
 /**
  * @file    checker_zxcvbn.h
  * @brief   Check entropy or get dictionary match from zxcvbn modules
@@ -36,4 +36,4 @@ class Checker_Zxcvbn {
         void check_zxcbn_crack();
 };
 
-#endif //PASSWORDCHECKER_CHECKERZXCVBN_H_
+#endif //INCLUDE_CHECKERZXCVBN_H_
