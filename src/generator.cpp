@@ -25,7 +25,7 @@ string Generator::generate_single_password(const string& characters, const int l
     string password; /* password string */
 
     // Add random string to "password" string to create configured length of password
-    for (size_t i = 0; i < length; ++i) {
+    for (int i = 0; i < length; ++i) {
         // Generate password
         password += characters[arc4random_uniform(characters.size())];
     }
@@ -47,7 +47,7 @@ vector<string> Generator::generate_multi_password(const string& characters, cons
     string random_string; /* password string */
     vector<string> passwords; /* vector to push random_string */
     
-    for(size_t i = 0; i < passwords_num; i++) {
+    for(int i = 0; i < passwords_num; i++) {
         // Generate password
         random_string += generate_single_password(characters, length);
         // Add generated password to vector

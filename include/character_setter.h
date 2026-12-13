@@ -16,7 +16,6 @@
 class Char_Setter {
     private:
         std::string password_; /* password string */
-        int length_; /* length of password */
         bool lower_; /* bool of lower character */
         bool upper_; /* bool of upper character */
         bool digits_; /* bool of digits */

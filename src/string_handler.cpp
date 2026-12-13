@@ -72,7 +72,7 @@ bool StringHandler::check_yes_no(const std::string& message) {
             cout << "invalid input." << endl;
             cout << '\n';
         }
-    }while(input.empty() || input != "Y" && input != "y" && input != "N" && input != "n");
+    }while(input.empty() || (input != "Y" && input != "y" && input != "N" && input != "n"));
 
     return yes;
 }
