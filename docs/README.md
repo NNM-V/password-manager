@@ -83,9 +83,9 @@ Application that moves in a console to manage your password.
 Choose the function to use from menu on console.
 
 If password generator is chosen, follow the console ouput and set the setting below:
-・Single generation or multiple generation
-・Length of password
-・Character to use in the password
-・Number of password to generate (multi generator option)
+1. Single generation or multiple generation
+2. Length of password
+3. Character to use in the password
+4. Number of password to generate (multi generator option)
 
 If password checker is chosen, input the password you desire to check.
