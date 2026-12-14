@@ -12,7 +12,7 @@ Console application to generate safe password and check password strength. More 
 - About the Project
 - Environment
 - Directory
-- How to Build
+- Installation (Mac)
 - How to Use
 - References
 
@@ -56,7 +56,7 @@ Application that moves in a console to manage your password.
     └── zxcvbn-c
 ```
 
-## How to Build (Mac)
+## Installation (Mac)
 1. Clone the repository to your local environment.
 ```bash
 git clone https://github.com/NNM-V/password_manager
