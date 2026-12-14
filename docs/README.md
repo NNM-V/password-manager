@@ -93,6 +93,6 @@ If password checker is chosen, input the password you desire to check.
 
 ## References
 The third party source used in this program is available from link below:
-```bash
-    https://github.com/tsyrogit/zxcvbn-c
-```
+
+https://github.com/tsyrogit/zxcvbn-c
+
