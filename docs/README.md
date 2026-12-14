@@ -14,6 +14,7 @@ Console application to generate safe password and check password strength. More 
 - Directory
 - How to Build
 - How to Use
+- References
 
 ## About the Project
 Application that moves in a console to manage your password.
@@ -71,7 +72,7 @@ Application that moves in a console to manage your password.
 
 4. Build the program on your terminal with command below:
 ```bash
-    make
+    make　all
 ```
 
 5. Run program with command below:
@@ -89,3 +90,9 @@ If password generator is chosen, follow the console ouput and set the setting be
 4. Number of password to generate (multi generator option)
 
 If password checker is chosen, input the password you desire to check.
+
+## References
+The third party source used in this program is available from link below:
+```bash
+    https://github.com/tsyrogit/zxcvbn-c
+```
