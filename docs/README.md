@@ -59,25 +59,25 @@ Application that moves in a console to manage your password.
 ## How to Build (Mac)
 1. Clone the repository to your local environment.
 ```bash
-    git clone https://github.com/NNM-V/password_manager
+git clone https://github.com/NNM-V/password_manager
 ```
 
 2. Move to the project directory on terminal.
 
 3. Build the submodule by following the direction on link below.
 ```bash
-    https://github.com/tsyrogit/zxcvbn-c
+https://github.com/tsyrogit/zxcvbn-c
 ```
   First, change zxcvbn.c to .cpp file. Next, build ```bash dict-src.h```, zxcvbn.dict using make file. Then build zxcvbn.
 
 4. Build the program on your terminal with command below:
 ```bash
-    make　all
+make　all
 ```
 
 5. Run program with command below:
 ```bash
-    ./main
+./main
 ```
 
 ## How to Use
