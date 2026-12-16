@@ -18,7 +18,7 @@ class Checker {
         std::string password_; /* password string */
     public:
         Checker() = default;
-        Checker(std::string password): password_(password) {};
+        Checker(std::string password): password_(password) {}
         void check_entropy(const double entropy);
         void check_strength();
 };

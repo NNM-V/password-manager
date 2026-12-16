@@ -24,10 +24,10 @@ class Checker_Zxcvbn {
         Checker_Zxcvbn() = default;
         Checker_Zxcvbn(std::string password): password_(password), entropy_(0.0), c_(password_.c_str()) {
             entropy_ = check_zxcbn_entropy();
-        };
+        }
         ~Checker_Zxcvbn() {
             ZxcvbnFreeInfo(info_);
-        };
+        }
         double get_entropy() const{
             return entropy_;
         }

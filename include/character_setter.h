@@ -27,23 +27,23 @@ class Char_Setter {
             upper_usage();
             digits_usage();
             symbols_usage();
-        };
+        }
         bool lower_usage();
         bool get_lower_usage() {
             return lower_;
-        };
+        }
         bool upper_usage();
         bool get_upper_usage() {
             return upper_;
-        };
+        }
         bool digits_usage();
         bool get_digits_usage() {
             return digits_;
-        };
+        }
         bool symbols_usage();
         bool get_symbols_usage() {
             return symbols_;
-        };
+        }
         int character_pattern();
 };
 
