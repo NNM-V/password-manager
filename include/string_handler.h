@@ -15,7 +15,7 @@
 
 class StringHandler {
     public:
-        StringHandler() {};
+        StringHandler() {}
         std::pair<std::string, int> input_to_int();
         bool check_yes_no(const std::string& message);
         int ask_menu_option();

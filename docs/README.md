@@ -70,7 +70,7 @@ https://github.com/tsyrogit/zxcvbn-c
 ```
   First, change zxcvbn.c to .cpp file. Next, build ```bash dict-src.h```, zxcvbn.dict using make file. Then build zxcvbn.
 
-4. Build the program on your terminal with command below:
+4. Move to the docs folder and build the program on your terminal with command below:
 ```bash
 make　all
 ```

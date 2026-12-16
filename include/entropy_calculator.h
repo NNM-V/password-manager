@@ -19,7 +19,7 @@ class Entropy_Calc {
         int length_; /* length of password */
     public:
         Entropy_Calc() = default;
-        Entropy_Calc(const std::string& password): password_(password), length_(password_.length()) {};
+        Entropy_Calc(const std::string& password): password_(password), length_(password_.length()) {}
         double calculate_entropy();
 };
 
