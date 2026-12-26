@@ -50,8 +50,9 @@ void Checker_Zxcvbn::check_zxcbn_dict(){
         string s;
 
         // Make char found into one string
-        for(n = 0; n < p->Length; ++n, ++c_) {
+        for(n = 0; n < p->Length; ++n) {
             s += *c_;
+            c_++;
         }
         // Output message depending on match found
         switch((int)p->Type) {
