@@ -6,7 +6,7 @@
 </p>
 
 # Password Manager
-Console application for MacOS to generate safe password and check password strength. More updates to come. This application rely on Apple function to provide secured password generation. For other OS, use C# version of this project from the following link:
+Console application for MacOS to generate safe password and check password strength. More updates to come. This application rely on Apple function to provide secured password generation. For other OS, use the C# version of this project from the following link:
 
 https://github.com/NNM-V/password-manager-cs
 
