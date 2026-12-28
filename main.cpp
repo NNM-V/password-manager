@@ -64,12 +64,10 @@ int main() {
                 double entropy = 0; /* entropy */
                 Entropy_Calc entropy_calc(password);
                 entropy = entropy_calc.calculate_entropy();
-            
                 // Check the entropy and strength of the password and output string
                 Checker checker(password);
                 checker.check_entropy(entropy);
                 checker.check_strength();
-
                 cout << "===============================\n";
             }else {
                 cout << "Failed to generate password\n";
@@ -107,7 +105,6 @@ int main() {
                     Checker checker(password);
                     checker.check_strength();
                 }
-
                 cout << "===============================\n";
             }else {
                 cout << "Failed to generate password\n";
@@ -135,7 +132,6 @@ int main() {
         zxcvbn.check_zxcbn_dict();
         // Check the strength against crack time
         zxcvbn.check_zxcbn_crack();
-
         cout << "===============================\n";
     }
 
