@@ -72,12 +72,12 @@ git clone --recursive https://github.com/NNM-V/password_manager
 make zxcvbn-c++inline.o
 ```
 
-4. Move to the docs folder and build the program on your terminal with command below:
+4. Move to the docs folder and build the program on your terminal with the command below:
 ```bash
 make　all
 ```
 
-5. Run program with command below:
+5. Run program with the command below:
 ```bash
 ./main
 ```
