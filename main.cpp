@@ -20,10 +20,9 @@
 using namespace std;
 
 int main() {
-    cout << "**************************************" << endl;
-    cout << "*** Password Generator and Checker ***" << endl;
-    cout << "**************************************" << endl;
-    cout << '\n';
+    cout << "**************************************\n";
+    cout << "*** Password Generator and Checker ***\n";
+    cout << "**************************************\n";
 
     StringHandler string_handler;
     Generator generator;
@@ -33,10 +32,9 @@ int main() {
 
     // Output string based on selected menu option
     if(menu_num == 1) {
-        cout << "**************************" << endl;
-        cout << "*** Password Generator ***" << endl;
-        cout << "**************************" << endl;
-        cout << '\n';
+        cout << "**************************\n";
+        cout << "*** Password Generator ***\n";
+        cout << "**************************\n";
 
         int generator_num = 0; /* user input for generator option int*/
         int length = 0; /* user input for password length int*/
@@ -54,11 +52,11 @@ int main() {
 
             // Output generated password
             if(!password.empty()) {
-                cout << "==== Password generated!! ====" << endl;
+                cout << "==== Password generated!! ====\n";
                 cout << '\n';
-                cout << password << endl;
+                cout << password << '\n';
                 cout << '\n';
-                cout << "===============================" << endl;
+                cout << "===============================\n";
                 cout << '\n';
 
                 // Calculate entropy
@@ -70,8 +68,10 @@ int main() {
                 Checker checker(password);
                 checker.check_entropy(entropy);
                 checker.check_strength();
+
+                cout << "===============================\n";
             }else {
-                cout << "Failed to generate password" << endl;
+                cout << "Failed to generate password\n";
             }
         }else if(generator_num == 2) {
             // Get amount of password to generate from user input
@@ -82,12 +82,13 @@ int main() {
 
             // Output password
             if(!passwords.empty()) {
-                cout << "\n" << "==== Password generated!! ====" << endl;
+                cout << '\n';
+                cout << "==== Password generated!! ====\n";
                 for(const auto& password : passwords) {
-                    cout << password << endl;
+                    cout << password << '\n';
                     cout << '\n';
                 }
-                cout << "===============================" << endl;
+                cout << "===============================\n";
                 cout << '\n';
 
                 // Calculate entropy
@@ -104,15 +105,16 @@ int main() {
                     Checker checker(password);
                     checker.check_strength();
                 }
+
+                cout << "===============================\n";
             }else {
-                cout << "Failed to generate password" << endl;
+                cout << "Failed to generate password\n";
             }
         }
     }else if(menu_num == 2) {
-        cout << "*********************************" << endl;
-        cout << "*** Password Strength Checker ***" << endl;
-        cout << "*********************************" << endl;
-        cout << '\n';
+        cout << "*********************************\n";
+        cout << "*** Password Strength Checker ***\n";
+        cout << "*********************************\n";
 
         string password; /* password input string */
         // Get user input
@@ -131,6 +133,8 @@ int main() {
         zxcvbn.check_zxcbn_dict();
         // Check the strength against crack time
         zxcvbn.check_zxcbn_crack();
+
+        cout << "===============================\n";
     }
 
     return 0;

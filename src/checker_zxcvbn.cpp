@@ -57,70 +57,70 @@ void Checker_Zxcvbn::check_zxcbn_dict(){
         // Output message depending on match found
         switch((int)p->Type) {
             case BRUTE_MATCH:                     
-                cout << "・" << "\"" << s << "\"" << " in password has a threath of bruteforce" << endl;
+                cout << "・" << "\"" << s << "\"" << " in password has a threath of bruteforce\n";
                 break;
             case DICTIONARY_MATCH:
-                cout << "・" << "\"" << s << "\"" << " in password was detected in the dictionary" << endl;
+                cout << "・" << "\"" << s << "\"" << " in password was detected in the dictionary\n";
                 break;
             case DICT_LEET_MATCH:
-                cout << "・" << "\"" << s << "\"" << " in password was detected as leet and was found in the dictionary " << endl;
+                cout << "・" << "\"" << s << "\"" << " in password was detected as leet and was found in the dictionary\n";
                 break;
             case REPEATS_MATCH:
-                cout << "・" << "\"" << s << "\"" << " in password is created from repeatation of same character or number" << endl;
+                cout << "・" << "\"" << s << "\"" << " in password is created from repeatation of same character or number\n";
                 break;
             case SEQUENCE_MATCH:
-                cout << "・" << "\"" << s << "\"" << " in password is created from sequence of character or number" << endl;
+                cout << "・" << "\"" << s << "\"" << " in password is created from sequence of character or number\n";
                 break;
             case SPATIAL_MATCH:
-                cout << "・" << "\"" << s << "\"" << " in password is created based on keyboard layout" << endl;
+                cout << "・" << "\"" << s << "\"" << " in password is created based on keyboard layout\n";
                 break;
             case DATE_MATCH:
-                cout << "・" << "\"" << s << "\"" << " in password is created based on date" << endl;
+                cout << "・" << "\"" << s << "\"" << " in password is created based on date\n";
                 break;
             case YEAR_MATCH:
-                cout << "・" << "\"" << s << "\"" << " in password is created based on date" << endl;
+                cout << "・" << "\"" << s << "\"" << " in password is created based on date\n";
                 break;
             case LONG_PWD_MATCH:
-                cout << "・" << "\"" << s << "\"" << " in password is created based on date" << endl;
+                cout << "・" << "\"" << s << "\"" << " in password is created based on date\n";
                 break;
             case BRUTE_MATCH+MULTIPLE_MATCH:
                 cout << "・" << "\"" << s << "\"" << " in password has a threath of bruteforce ";
-                cout << "and created from repeatation of same character or number" << endl;
+                cout << "and created from repeatation of same character or number\n";
                 break;
             case DICTIONARY_MATCH+MULTIPLE_MATCH:
                 cout << "・" << "\"" << s << "\"" << " in password was detected in the dictionary ";
-                cout << "and created from repeatation of same words" << endl;
+                cout << "and created from repeatation of same words\n";
                 break;
             case DICT_LEET_MATCH+MULTIPLE_MATCH:
-                cout << "・" << "\"" << s << "\"" << " in password was detected as leet and was found in the dictionary " << endl;
-                cout << "and created from repeatation of same words" << endl;
+                cout << "・" << "\"" << s << "\"" << " in password was detected as leet and was found in the dictionary\n";
+                cout << "and created from repeatation of same words\n";
                 break;
             case SEQUENCE_MATCH+MULTIPLE_MATCH:
-                cout << "・" << "\"" << s << "\"" << " in password is created from sequence of character or number " << endl;
-                cout << "and created from repeatation of same characters or numbers" << endl;
+                cout << "・" << "\"" << s << "\"" << " in password is created from sequence of character or number\n";
+                cout << "and created from repeatation of same characters or numbers\n";
                 break;
             case SPATIAL_MATCH+MULTIPLE_MATCH:
-                cout << "・" << "\"" << s << "\"" << " in password is created based on keyboard layout " << endl;
-                cout << "and created from repeatation of same characters or numbers" << endl;
+                cout << "・" << "\"" << s << "\"" << " in password is created based on keyboard layout\n";
+                cout << "and created from repeatation of same characters or numbers\n";
                 break;
             case DATE_MATCH+MULTIPLE_MATCH:
-                cout << "・" << "\"" << s << "\"" << " in password is created based on date " << endl;
-                cout << "・Password is created from repeatation of same characters or numbers" << endl;
+                cout << "・" << "\"" << s << "\"" << " in password is created based on date\n";
+                cout << "・Password is created from repeatation of same characters or numbers\n";
                 break;
             case YEAR_MATCH+MULTIPLE_MATCH:
-                cout << "・" << "\"" << s << "\"" << " in password is created based on year " << endl;
-                cout << "and created from repeatation of same characters or numbers" << endl;
+                cout << "・" << "\"" << s << "\"" << " in password is created based on year\n";
+                cout << "and created from repeatation of same characters or numbers\n";
                 break;
             case LONG_PWD_MATCH+MULTIPLE_MATCH:
-                cout << "・" << "\"" << s << "\"" << " in password is created based on date" << endl;
-                cout << "and created from repeatation of same characters or numbers" << endl;
+                cout << "・" << "\"" << s << "\"" << " in password is created based on date\n";
+                cout << "and created from repeatation of same characters or numbers\n";
                 break;
             default: 
                 break;
         }
         // Output length of fragile password and entropy
         cout << fixed;
-        cout << "   Length: " << p->Length << "/" << length << " Entropy: " << setprecision(1) << p->Entrpy << "/" << entropy_ << endl;
+        cout << "   Length: " << p->Length << "/" << length << " Entropy: " << setprecision(1) << p->Entrpy << "/" << entropy_ << '\n';
         p = p->Next;
     }
 }
@@ -157,7 +157,7 @@ void Checker_Zxcvbn::check_zxcbn_crack(){
         message = "Password is strong against crack";
     }
     // Output score
-    cout << "\n" << endl;
-    cout << "crack score: " << score << " (Scored in scale of 0-4)" <<endl;
-    cout << "crack time: " << message << endl;
+    cout << '\n';
+    cout << "crack score: " << score << " (Scored in scale of 0-4)\n";
+    cout << "crack time: " << message << '\n';
 }

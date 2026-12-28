@@ -28,29 +28,29 @@ using namespace std;
  *          Standards and Technology
  ******************************************************************************/
 void Checker::check_entropy(const double entropy) {
-    cout << "====== Password Strength ======" << endl;
+    cout << "====== Password Strength ======\n";
     cout << '\n';
     if(entropy >= 100){
-        cout << "Strength: Very strong" << endl;
+        cout << "Strength: Very strong\n";
         cout << fixed;
-        cout << "Entropy: " << setprecision(1) << entropy << " bit" << " (100 and up:Very strong 99-75:Strong 74-72:Weak 71-0:Very Weak)" <<endl;
+        cout << "Entropy: " << setprecision(1) << entropy << " bit" << " (100 and up:Very strong 99-75:Strong 74-72:Weak 71-0:Very Weak)\n";
     }else if(entropy >= 75){
-        cout << "Strength: Strong" << endl;
+        cout << "Strength: Strong\n";
         cout << fixed;
-        cout << "Entropy: " << setprecision(1) << entropy <<" bit" << " (100 and up:Very strong 99-75:Strong 74-72:Weak 71-0:Very Weak)" <<endl;
+        cout << "Entropy: " << setprecision(1) << entropy <<" bit" << " (100 and up:Very strong 99-75:Strong 74-72:Weak 71-0:Very Weak)\n";
     }else if(entropy >= 72){
-        cout << "Strength: Weak" << endl;
+        cout << "Strength: Weak\n";
         cout << fixed;
-        cout << "Entropy: " << setprecision(1) << entropy <<" bit" << " (100 and up:Very strong 99-75:Strong 74-72:Weak 71-0:Very Weak)" <<endl;
+        cout << "Entropy: " << setprecision(1) << entropy <<" bit" << " (100 and up:Very strong 99-75:Strong 74-72:Weak 71-0:Very Weak)\n";
         cout << '\n';
-        cout << "The password is weak. Entropy is recommended to be higher than 75 bit." << endl;
+        cout << "The password is weak. Entropy is recommended to be higher than 75 bit.\n";
     }else{
-        cout << "Strength:Very Weak" << endl;
+        cout << "Strength:Very Weak\n";
         cout << fixed;
-        cout << "Entropy: " << setprecision(1) << entropy << " bit" << " (100 and up:Very strong 99-75:Strong 74-72:Weak 71-0:Very Weak)" <<endl;
+        cout << "Entropy: " << setprecision(1) << entropy << " bit" << " (100 and up:Very strong 99-75:Strong 74-72:Weak 71-0:Very Weak)\n";
         cout << '\n';
-        cout << "The password is too weak and predictable. Please change the password." << endl;
-        cout << "Entropy is recommended to be higher than 75 bit." << endl;
+        cout << "The password is too weak and predictable. Please change the password.\n";
+        cout << "Entropy is recommended to be higher than 75 bit.\n";
     }
 }
 
@@ -72,28 +72,28 @@ void Checker::check_strength() {
     bool digits = setter.get_digits_usage(); /* bool of digits */
     bool symbols = setter.get_symbols_usage(); /* bool of symbols */
 
-    cout << "\n" << endl;
+    cout << '\n';
     if(password_len < 15 || lower == false || upper == false || digits == false || symbols == false){
-        cout << "Password " << "\"" << password_ << "\"" << " might be easily predicted by following reason:" << endl;
+        cout << "Password " << "\"" << password_ << "\"" << " might be easily predicted by following reason:\n";
         // Check if the lower case is not used
         if(lower == false) {
-            cout << "・No lower case" <<endl;
+            cout << "・No lower case\n";
         }
         // Check if the upper case is not used
         if(upper == false) {
-            cout << "・No upper case" <<endl;
+            cout << "・No upper case\n";
         }
         // Check if the digits are not used
         if(digits == false) {
-            cout << "・No digits" <<endl;
+            cout << "・No digits\n";
         }
         // Check if the symbols are not used
         if(symbols == false) {
-            cout << "・No symbols" <<endl;
+            cout << "・No symbols\n";
         }
         // Check if the length of password is more than 15
         if (password_len < 15) {
-            cout << "・Password is recommended to be longer than 15 characters" <<endl;
+            cout << "・Password is recommended to be longer than 15 characters\n";
         }
     }
 
