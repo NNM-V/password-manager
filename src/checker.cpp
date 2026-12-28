@@ -29,7 +29,6 @@ using namespace std;
  ******************************************************************************/
 void Checker::check_entropy(const double entropy) {
     cout << "====== Password Strength ======\n";
-    cout << '\n';
     if(entropy >= 100){
         cout << "Strength: Very strong\n";
         cout << fixed;

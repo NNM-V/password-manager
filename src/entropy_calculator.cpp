@@ -21,7 +21,7 @@
  * @detail  Calculate entropy based on number of character used in the password
  ******************************************************************************/
 double Entropy_Calc::calculate_entropy(){
-    int pattern; /* pattern string */
+    int pattern = 0; /* pattern string */
 
     // Set usage of character and number of pattern
     Char_Setter setter(password_);

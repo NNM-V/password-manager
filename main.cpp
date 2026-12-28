@@ -48,7 +48,8 @@ int main() {
         // Generate check the strength of password based on generating option
         if(generator_num == 1) {
             // Generate single password
-            string password = generator.generate_single_password(characters, length);
+            string password;
+            password = generator.generate_single_password(characters, length);
 
             // Output generated password
             if(!password.empty()) {
@@ -63,12 +64,10 @@ int main() {
                 double entropy = 0; /* entropy */
                 Entropy_Calc entropy_calc(password);
                 entropy = entropy_calc.calculate_entropy();
-            
                 // Check the entropy and strength of the password and output string
                 Checker checker(password);
                 checker.check_entropy(entropy);
                 checker.check_strength();
-
                 cout << "===============================\n";
             }else {
                 cout << "Failed to generate password\n";
@@ -78,7 +77,8 @@ int main() {
             int passwords_num = string_handler.ask_multipe_generator_option();
 
             // Generate multiple password
-            vector<string> passwords = generator.generate_multi_password(characters, length, passwords_num);
+            vector<string> passwords;
+            passwords = generator.generate_multi_password(characters, length, passwords_num);
 
             // Output password
             if(!passwords.empty()) {
@@ -105,7 +105,6 @@ int main() {
                     Checker checker(password);
                     checker.check_strength();
                 }
-
                 cout << "===============================\n";
             }else {
                 cout << "Failed to generate password\n";
@@ -133,7 +132,6 @@ int main() {
         zxcvbn.check_zxcbn_dict();
         // Check the strength against crack time
         zxcvbn.check_zxcbn_crack();
-
         cout << "===============================\n";
     }
 
