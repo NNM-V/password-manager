@@ -71,10 +71,6 @@ git clone --recursive https://github.com/NNM-V/password_manager
 ```bash
 make zxcvbn-c++inline.o
 ```
-    You can also build the submodule by following the direction from the link below.
-
-    https://github.com/tsyrogit/zxcvbn-c
-
 
 4. Move to the docs folder and build the program on your terminal with command below:
 ```bash
