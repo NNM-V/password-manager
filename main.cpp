@@ -48,7 +48,8 @@ int main() {
         // Generate check the strength of password based on generating option
         if(generator_num == 1) {
             // Generate single password
-            string password = generator.generate_single_password(characters, length);
+            string password;
+            password = generator.generate_single_password(characters, length);
 
             // Output generated password
             if(!password.empty()) {
@@ -78,7 +79,8 @@ int main() {
             int passwords_num = string_handler.ask_multipe_generator_option();
 
             // Generate multiple password
-            vector<string> passwords = generator.generate_multi_password(characters, length, passwords_num);
+            vector<string> passwords;
+            passwords = generator.generate_multi_password(characters, length, passwords_num);
 
             // Output password
             if(!passwords.empty()) {

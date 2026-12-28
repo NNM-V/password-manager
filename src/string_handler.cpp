@@ -32,15 +32,14 @@ pair<std::string, int> StringHandler::input_to_int() {
     auto is_digit = remove_if(input.begin(), input.end(), [](char c) {return !isdigit(c);});
     input.erase(is_digit, input.end());
 
-    int num; /* number in input */
+    int num = 0; /* number in input */
 
     // Convert string to int
     try{
         num = stoi(input);
     }catch(...){
         cout << "invalid input.\n";
-        cout << '\n';
-        num = 0;
+        cout << '\n';    
     }
 
     return {input, num};
@@ -162,6 +161,7 @@ int StringHandler::ask_length_option(){
         if(length < 8 || length > 65) {
             cout << "invalid input.\n";
             cout << '\n';
+            length = 0;
         }
     }while(length_input.empty() || (length < 8 || length > 65) );
 
